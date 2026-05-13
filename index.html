@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Rimassss</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&family=Cairo:wght@700&display=swap');
+
+        :root {
+            --red: #c9184a;
+            --pink: #ffb3c1;
+            --cafe: #d4a373;
+            --beige: #fefae0;
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden; font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #fae1dd 50%, #fcd5ce 100%);
+            cursor: pointer;
+        }
+
+        .music-hint {
+            position: fixed; top: 15px; width: 100%; text-align: center;
+            font-size: 0.75rem; color: var(--red); z-index: 100; font-weight: 600;
+        }
+
+        .decoration {
+            position: absolute; top: -100px; pointer-events: none; animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .balloon {
+            position: absolute; bottom: -100px; font-weight: bold;
+            animation: floatUp linear infinite; z-index: 1; opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            to { transform: translateY(-110vh) translateX(30px); }
+        }
+
+        .page {
+            display: none; position: relative; z-index: 10;
+            width: 100%; height: 100vh;
+            flex-direction: column; justify-content: center;
+            align-items: center; text-align: center;
+        }
+
+        .active { display: flex; animation: fadeIn 0.8s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.2rem; color: var(--red); margin: 0; line-height: 1.2; }
+        .date-line { font-size: 1.4rem; color: var(--red); margin: 15px 0; font-weight: 600; }
+        
+        .btn {
+            background: var(--cafe); color: white; border: none;
+            padding: 15px 40px; font-size: 1.1rem; border-radius: 50px;
+            cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s; font-weight: 600; margin-top: 20px;
+        }
+
+        .btn:hover { background: var(--red); transform: scale(1.05); }
+
+        input {
+            padding: 15px; border: 2px solid var(--pink); border-radius: 15px;
+            font-size: 1.1rem; text-align: center; width: 240px; outline: none;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .book-container {
+            display: flex; width: 92%; max-width: 800px; height: 78vh;
+            background: white; box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            border-radius: 15px; overflow: hidden; border: 1px solid #eee;
+        }
+        .left-page {
+            flex: 1; background: #fae1dd; display: flex; justify-content: center;
+            align-items: center; border-right: 2px solid #f0f0f0;
+            font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: var(--red);
+            padding: 10px;
+        }
+        .right-page {
+            flex: 1.6; padding: 25px; text-align: left; font-size: 0.9rem;
+            color: #444; line-height: 1.6; background: #fff; overflow-y: auto;
+        }
+
+        .feedback { font-weight: bold; margin-top: 15px; color: var(--red); min-height: 20px; }
+    </style>
+</head>
+<body onclick="playMusic()">
+
+    <div class="music-hint" id="mHint">(press anywhere to play music 🎵)</div>
+
+    <div id="player"></div>
+    <div id="decors"></div>
+
+    <!-- Page 1 -->
+    <div class="page active" id="p1">
+        <h1>happy birthdayyyy<br>my dearest</h1>
+        <div class="date-line">❤️ 6 june ❤️</div>
+        <button class="btn" onclick="go(2)">click here rimas</button>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page" id="p2">
+        <h2 style="color: var(--cafe)">first of all choose</h2>
+        <div style="display: flex; gap: 15px;">
+            <button class="btn" onclick="autoWrong()">enta</button>
+            <button class="btn" onclick="go(3)">haya</button>
+        </div>
+        <p id="f2" class="feedback"></p>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="page" id="p3">
+        <h2 style="color: var(--red)">solve this 7yatii 😜</h2>
+        <div style="font-size: 2.5rem; margin: 20px; color: #444;">1 + 1 = ?</div>
+        <input type="number" id="mathIn" placeholder="Your answer">
+        <br>
+        <button class="btn" onclick="checkMath()">Submit</button>
+        <p id="f3" class="feedback"></p>
+    </div>
+
+    <!-- Page 4 -->
+    <div class="page" id="p4">
+        <h2 style="color: var(--cafe)">enter the secret code</h2>
+        <input type="text" id="codeIn" placeholder="hint : special date 😉">
+        <br>
+        <button class="btn" onclick="checkCode()">Unlock</button>
+        <p id="f4" class="feedback"></p>
+    </div>
+
+    <!-- Page 5 (The Book) -->
+    <div class="page" id="p5">
+        <div class="book-container">
+            <div class="left-page">i love you</div>
+            <div class="right-page">
+                <p>Happy birthday rimassss you make life funnier warmer and genuinely more beautiful THANK YOU for choosing be here despite all the suffering.</p>
+                <p>I don’t know where this is going yet but i know I want to keep you close You make everything better n easier just by being in it.</p>
+                <p>I really love you more than I explain you really matter to me.</p>
+                <p>I'd still face anything for you except stray dogs 🤪</p>
+                <p><strong>HAPPY 18 MY LOVE</strong></p>
+                <p style="color: var(--red); font-weight: bold; margin-top: 15px;">I truly love you ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let attempts = 0;
+        let player;
+        let musicStarted = false;
+
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0', width: '0',
+                videoId: '5W06vAAsfms',
+                playerVars: { 
+                    'start': 136, 
+                    'autoplay': 1, 
+                    'controls': 0,
+                    'mute': 1,
+                    'origin': window.location.origin 
+                },
+                events: { 'onReady': (e) => { e.target.playVideo(); } }
+            });
+        }
+
+        function playMusic() {
+            if (player && !musicStarted) {
+                player.unMute();
+                player.seekTo(136);
+                player.playVideo();
+                player.setVolume(35);
+                document.getElementById('mHint').style.display = 'none';
+                musicStarted = true;
+            }
+        }
+
+        function go(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + n).classList.add('active');
+            playMusic();
+        }
+
+        function autoWrong() {
+            document.getElementById('f2').innerText = "غصبن عنش 😊";
+            setTimeout(() => go(3), 1500);
+        }
+
+        function checkMath() {
+            if(document.getElementById('mathIn').value == "1") {
+                document.getElementById('f3').innerText = "شاطره";
+                setTimeout(() => go(4), 1300);
+            } else {
+                document.getElementById('f3').innerText = "ركزي يا ريماس!";
+            }
+        }
+
+        function checkCode() {
+            let val = document.getElementById('codeIn').value;
+            attempts++;
+            if(val === "662008") {
+                go(5);
+            } else {
+                if(attempts === 1) {
+                    document.getElementById('f4').innerText = "wrong you have two more times";
+                } else {
+                    document.getElementById('f4').innerText = "the password is يا فاشله 662008";
+                }
+            }
+        }
+
+        function createDecor() {
+            const container = document.getElementById('decors');
+            const items = ['🌸', '🌹', '🎀', '✨'];
+            for(let i=0; i<35; i++) {
+                let d = document.createElement('div');
+                d.className = 'decoration';
+                d.innerText = items[Math.floor(Math.random()*items.length)];
+                d.style.left = Math.random() * 100 + 'vw';
+                d.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                d.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(d);
+            }
+            for(let i=0; i<12; i++) {
+                let b = document.createElement('div');
+                b.className = 'balloon';
+                b.innerText = Math.random() > 0.5 ? '🎈18' : '🎈I love you';
+                b.style.left = Math.random() * 100 + 'vw';
+                b.style.color = i % 2 == 0 ? '#c9184a' : '#d4a373';
+                b.style.animationDuration = (Math.random() * 6 + 5) + 's';
+                b.style.animationDelay = (Math.random() * 4) + 's';
+                container.appendChild(b);
+            }
+        }
+        createDecor();
+    </script>
+</body>
+</html>
